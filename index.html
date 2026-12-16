@@ -187,7 +187,7 @@ header.top .header-pedro{height:135px}
 <header class="top"><div class="in">
   <img class="logo" src="img/d24a8d3c23e223.png" alt="AD SERCA" width="72" height="72">
   <div class="ttl">
-  <h1>ARTÍCULOS <span class="version" id="version">V6.29</span></h1>
+  <h1>ARTÍCULOS <span class="version" id="version">V6.30</span></h1>
   <div class="sub">Catálogo · búsqueda instantánea <span id="stats" class="stats"></span></div>
   <div class="tribute">“Creado a partir de los apuntes del maestro Joakín. Y si algo no sale aquí, tranquilo: <b>EJS</b> (El Joaki Suma) lo sabe de memoria… y te lo dice sin mirar.” 😂</div>
   </div>
@@ -336,6 +336,7 @@ function medidas(a){
 function trozos(a){
   if (!a._tr){
     a._tr = txtArticulo(a).replace(/\((?:INT|EXT|ALTO|GROSOR)[^)]*\)/gi,' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/(^|[^a-z])m(?=\d)/g,'$1m ')   // M12 = 12 (métrica)
       .replace(/(\d+(?:[.,]\d+)?)(?:\s*[x×]\s*\d+(?:[.,]\d+)?)+/g,'$1').split(/[^a-z0-9,.]+/)   // 16X22: solo cuenta la medida interior (16)
       .map(norm).filter(Boolean);
   }
