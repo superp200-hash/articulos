@@ -190,7 +190,7 @@ header.top .header-pedro{height:135px}
 <header class="top"><div class="in">
   <img class="logo" src="img/d24a8d3c23e223.png" alt="AD SERCA" width="72" height="72">
   <div class="ttl">
-  <h1>ARTÍCULOS <span class="version" id="version">V6.47</span></h1>
+  <h1>ARTÍCULOS <span class="version" id="version">V6.48</span></h1>
   <div class="sub">Catálogo · búsqueda instantánea <span id="stats" class="stats"></span></div>
   <div class="tribute">“Creado a partir de los apuntes del maestro Joakín. Y si algo no sale aquí, tranquilo: <b>EJS</b> (El Joaki Suma) lo sabe de memoria… y te lo dice sin mirar.” 😂</div>
   </div>
@@ -367,6 +367,7 @@ function enRango(a, v){
 // Referencia escrita con espacios (ej. "8J1 837 016 A"): también se busca todo junto
 let JUNTO = '';
 // Tipo de lámpara / casquillo (P21W, W21/5W, H7, BA15S, PX26D...): solo coincide la palabra exacta
+const ES_BAT = x => /^[a-z](?:tx|tz|t|b|x|ix)\d{1,2}[a-z0-9]*$/.test(x) && /\d[a-z]/.test(x.slice(2));
 const ES_TIPO = x => /^[a-z]{1,3}\d+[a-z]*\d*[wsdqt]$/.test(x) || /^(?:h|hb|hs|hir|d)\d{1,2}[a-z]?$/.test(x);
 function tiposDe(a){
   if (!a._tipos) a._tipos = new Set(txtArticulo(a).split(/[\s()·+;:]+/).map(norm).filter(Boolean));
@@ -376,6 +377,8 @@ function coincideArticulo(a, terms){
   const t = norm(txtArticulo(a));
   if (JUNTO && t.includes(JUNTO)) return true;
   return terms.every(x => {
+    // Baterías de moto: YTX9-BS (Yuasa) = GTX9-BS (GS) = CTX9-BS... da igual la primera letra (marca)
+    if (ES_BAT(x)) return t.includes(x.slice(1));
     if (ES_TIPO(x)) return tiposDe(a).has(x);
     if (ES_MB(x)) return tieneMB(txtArticulo(a));
     if (/^\d+w\d+$/.test(x)) {   // viscosidad (0w40) completa: que no salga 10w40
