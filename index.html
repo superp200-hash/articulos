@@ -196,7 +196,7 @@ header.top .header-pedro{height:135px}
 <header class="top"><div class="in">
   <img class="logo" src="img/d24a8d3c23e223.png" alt="AD SERCA" width="72" height="72">
   <div class="ttl">
-  <h1>ARTÍCULOS <span class="version" id="version">V6.86</span></h1>
+  <h1>ARTÍCULOS <span class="version" id="version">V6.87</span></h1>
   <div class="sub">Catálogo · búsqueda instantánea <span id="stats" class="stats"></span></div>
   <div class="tribute">“Creado a partir de los apuntes del maestro Joakín. Y si algo no sale aquí, tranquilo: <b>EJS</b> (El Joaki Suma) lo sabe de memoria… y te lo dice sin mirar.” 😂</div>
   </div>
@@ -848,13 +848,6 @@ document.addEventListener('click', e => {
   const ref = limpiarRefCopia(p.textContent); if(!ref) return;
   copiarTexto(ref).then(()=>{avisoCopia('📋 Copiado: '+ref);p.classList.add('copiada');setTimeout(()=>p.classList.remove('copiada'),600);}).catch(()=>avisoCopia('No se pudo copiar'));
 }, true);
-</script>
-<script>/* Reyes Magos, Papá Noel y renos cruzando la pantalla: una pasada de 16 s cada minuto, sin molestar (no se puede pulsar). Hasta Nochevieja 31/12/2026 inclusive. */
-(function(){var fin=new Date(2027,0,1);if(new Date()>=fin)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var st=document.createElement('style');st.textContent='@keyframes renoVuela{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}.reno{position:fixed;left:0;z-index:5;pointer-events:none;user-select:none;font-size:30px;line-height:1;opacity:.85;white-space:nowrap;animation:renoVuela 18s linear 1 forwards}@media(max-width:700px){.reno{font-size:22px}}';
-document.head.appendChild(st);
-function pasa(){if(new Date()>=fin||document.hidden)return;var e=document.createElement('div');e.className='reno';e.setAttribute('aria-hidden','true');e.textContent='🤴🐪🤴🐪🤴🐪  🎅🛷🦌🦌';e.style.top=(8+Math.random()*60)+'px';document.body.appendChild(e);setTimeout(function(){e.remove()},19000)}
-setTimeout(pasa,5000);setInterval(pasa,60000)})();
 </script>
 </body>
 </html>
