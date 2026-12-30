@@ -196,7 +196,7 @@ header.top .header-pedro{height:135px}
 <header class="top"><div class="in">
   <img class="logo" src="img/d24a8d3c23e223.png" alt="AD SERCA" width="72" height="72">
   <div class="ttl">
-  <h1>ARTÍCULOS <span class="version" id="version">V7.04</span></h1>
+  <h1>ARTÍCULOS <span class="version" id="version">V7.05</span></h1>
   <div class="sub">Catálogo · búsqueda instantánea <span id="stats" class="stats"></span></div>
   <div class="tribute">“Creado a partir de los apuntes del maestro Joakín. Y si algo no sale aquí, tranquilo: <b>EJS</b> (El Joaki Suma) lo sabe de memoria… y te lo dice sin mirar.” 😂</div>
   </div>
@@ -314,6 +314,7 @@ function terminos(query){
   if (m) return [m];
   let q = query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   for (const [re, k] of FRASES) q = q.replace(re, k);
+  q = q.replace(/(^|\s)marca\s+(?=\S)/g, '$1');   // "marca 3m" = "3m"
   // Casquillos tipo W2.1X9.5D / W3X16Q: se buscan enteros (punto = coma)
   q = q.replace(/(\d)\s*salidas?\b/g, '$1salida');   // "1 salida" / "2 salidas" juntos
   const CASQ = [];
@@ -386,6 +387,7 @@ function coincideArticulo(a, terms){
     if (ES_BAT(x) && /BATER/i.test(a.nombre || '')) return t.includes(x) || t.includes(x.slice(1));
     if (ES_TIPO(x)) return tiposDe(a).has(x);
     if (ES_MB(x)) return tieneMB(txtArticulo(a));
+    if (x === '3m') return /(^|[^a-z0-9])3\s*m(?:™)?([^a-z0-9]|$)/i.test(txtArticulo(a).replace(/MM/gi,' '));   // marca 3M como palabra (no 3MM, 13M...)
     if (/^\d+w\d+$/.test(x)) {   // viscosidad (0w40) completa: que no salga 10w40
       if (!a._vis) a._vis = txtArticulo(a).toLowerCase().replace(/(\d+)\s*w\s*-?\s*(\d+)/g,'$1w$2');
       return new RegExp('(^|[^0-9])'+x+'([^0-9]|$)').test(a._vis);
