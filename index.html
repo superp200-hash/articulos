@@ -64,8 +64,8 @@ mark{background:#fff0a8;border-radius:3px;padding:0 2px}
 .ref-pill.exacta{background:#15803d;color:#fff;animation:parpadeo 1s ease-in-out infinite}
 .ref-sep{color:#64748b;font-weight:700;margin:0 4px 0 1px}
 @keyframes parpadeo{50%{opacity:.35}}
-.aviso-navidad{background:#15803d;color:#fff;border-radius:14px;padding:12px 18px;margin:0 0 14px;font-weight:600;line-height:1.55;box-shadow:0 4px 14px rgba(21,128,61,.3);animation:navParpadeo 1.6s ease-in-out infinite}
-.aviso-navidad b{display:block;font-size:17px;font-weight:800;margin-bottom:4px;letter-spacing:.3px}
+.aviso-navidad{background:#15803d;color:#fff;border-radius:14px;padding:12px 18px;margin:0 0 14px;font-weight:600;line-height:1.55;font-size:22px;box-shadow:0 4px 14px rgba(21,128,61,.3);animation:navParpadeo 1.6s ease-in-out infinite}
+.aviso-navidad b{display:block;font-size:26px;font-weight:800;margin-bottom:4px;letter-spacing:.3px}
 @keyframes navParpadeo{0%,100%{background:#15803d}50%{background:#22c55e}}
 .aviso-elche{color:#fff;border:3px solid #4a002d;border-radius:14px;padding:14px 18px;margin:0 0 14px;font-weight:800;line-height:1.6;font-size:16px;animation:elcheParpadeo .8s ease-in-out infinite}
 .aviso-elche b{display:block;font-size:34px;line-height:1.1;font-weight:900;margin-bottom:4px;text-transform:uppercase}
@@ -196,7 +196,7 @@ header.top .header-pedro{height:135px}
 <header class="top"><div class="in">
   <img class="logo" src="img/d24a8d3c23e223.png" alt="AD SERCA" width="72" height="72">
   <div class="ttl">
-  <h1>ARTÍCULOS <span class="version" id="version">V6.91</span></h1>
+  <h1>ARTÍCULOS <span class="version" id="version">V6.92</span></h1>
   <div class="sub">Catálogo · búsqueda instantánea <span id="stats" class="stats"></span></div>
   <div class="tribute">“Creado a partir de los apuntes del maestro Joakín. Y si algo no sale aquí, tranquilo: <b>EJS</b> (El Joaki Suma) lo sabe de memoria… y te lo dice sin mirar.” 😂</div>
   </div>
@@ -204,9 +204,9 @@ header.top .header-pedro{height:135px}
 </div></header>
 <div class="wrap">
   <div id="avisoNavidad" class="aviso-navidad" style="display:none">
-    <b>🎄 HORARIO EN NAVIDAD: VÍSPERA DE LOS FESTIVOS</b>
-    JUEVES 31/12: HORARIO HABITUAL HASTA LAS 13:30 · NO SE TRABAJA POR LA TARDE.<br>
-    MARTES 05/01: HORARIO HABITUAL HASTA LAS 18:00.
+    <b>🎄 HORARIO EN NAVIDAD</b>
+    JUEVES 31/12: CIERRE 13:30<br>
+    MARTES 05/01: CIERRE 18:00
   </div>
   <script>(function(){ /* se ve hasta el martes 05/01/2027 inclusive */
     if (new Date() < new Date(2027,0,6)) document.getElementById('avisoNavidad').style.display='block'; })();</script>
