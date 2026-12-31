@@ -196,25 +196,22 @@ header.top .header-pedro{height:135px}
 <header class="top"><div class="in">
   <img class="logo" src="img/d24a8d3c23e223.png" alt="AD SERCA" width="72" height="72">
   <div class="ttl">
-  <h1>ARTÍCULOS <span class="version" id="version">V7.27</span></h1>
+  <h1>ARTÍCULOS <span class="version" id="version">V7.28</span></h1>
   <div class="sub">Catálogo · búsqueda instantánea <span id="stats" class="stats"></span></div>
   <div class="tribute">“Creado a partir de los apuntes del maestro Joakín. Y si algo no sale aquí, tranquilo: <b>EJS</b> (El Joaki Suma) lo sabe de memoria… y te lo dice sin mirar.” 😂</div>
   </div>
   <div class="header-imgs"><img class="header-car" src="img/9336d99fe83427.jpg" alt="Coche AD SERCA" onclick="window.open(this.src,'_blank')"><img class="header-pedro" src="img/2f4b55e70ed50d.jpg" alt="Pedro AD SERCA" onclick="window.open(this.src,'_blank')"></div>
 </div></header>
 <div class="wrap">
-  <div id="avisoNavidad1" class="aviso-navidad" style="display:none">
+  <div id="avisoNavidad" class="aviso-navidad" style="display:none">
     <b>🎄 HORARIO EN NAVIDAD</b>
-    JUEVES 31/12: CIERRE 13:30
+    <span id="navL1">JUEVES 31/12: CIERRE 13:30<br></span>
+    <span id="navL2">MARTES 05/01: CIERRE 18:00</span>
   </div>
-  <div id="avisoNavidad2" class="aviso-navidad" style="display:none">
-    <b>🎄 HORARIO EN NAVIDAD</b>
-    MARTES 05/01: CIERRE 18:00
-  </div>
-  <script>(function(){ /* cada aviso: solo el día anterior y el mismo día; después desaparece solo */
+  <script>(function(){ /* horario completo; cada línea se quita sola al pasar su fecha; el aviso entero tras el 05/01 */
     var h=new Date();
-    if (h >= new Date(2026,11,30) && h < new Date(2027,0,1)) document.getElementById('avisoNavidad1').style.display='block';
-    if (h >= new Date(2027,0,4) && h < new Date(2027,0,6)) document.getElementById('avisoNavidad2').style.display='block'; })();</script>
+    if (h < new Date(2027,0,6)) document.getElementById('avisoNavidad').style.display='block';
+    if (h >= new Date(2027,0,1)) document.getElementById('navL1').style.display='none'; })();</script>
   <div class="search"><input id="q" autofocus placeholder="Artículo, acabado, medida o referencia…"></div>
   <div class="meta"><span id="count"></span><span>Escribe "fila 120" o "fila 120-150" para ver filas · <button type="button" id="btnAyuda" class="btn-ayuda">❓ Cómo buscar</button></span></div>
   <div id="ayuda" class="ayuda" hidden>
